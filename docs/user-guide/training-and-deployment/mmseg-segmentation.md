@@ -74,15 +74,25 @@ Ensure you have:
 cd PROJ_ROOT/criobe/DINOv2_mmseg
 ```
 
-### 1.2 Activate Pixi Environment
+### 1.2 Install and Activate Pixi Environment
 
 ```bash
+# Install dependencies
+pixi install -e dinov2-mmseg
+
+# Fix MMCV version compatibility
+sed -i "s/MMCV_MAX = '2.2.0'/MMCV_MAX = '2.3.0'/" .pixi/envs/dinov2-mmseg/lib/python3.11/site-packages/mmseg/__init__.py
+
+# Activate environment
 pixi shell -e dinov2-mmseg
 ```
 
+!!! warning "Post-Install Fix Required"
+    The `sed` command above is required to fix an MMCV version compatibility issue. This must be run after `pixi install` but before using the environment.
+
 The environment includes:
 
-- Python 3.9
+- Python 3.11
 - PyTorch 2.0.0 with CUDA 11.7
 - MMSegmentation 1.2.2
 - DINOv2 models
@@ -92,7 +102,23 @@ The environment includes:
 !!! info "CUDA Version Note"
     This module uses CUDA 11.7 (different from other modules using 12.x). Ensure your GPU drivers support CUDA 11.7+.
 
-### 1.3 Verify Environment
+### 1.3 Set Required Environment Variable
+
+Before running any training or inference, set this environment variable:
+
+```bash
+export TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
+```
+
+!!! tip "Persistent Configuration"
+    Add this variable to your `.env` file or shell profile to avoid setting it manually each session:
+
+    ```bash
+    # Add to DINOv2_mmseg/.env
+    TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
+    ```
+
+### 1.4 Verify Environment
 
 ```bash
 python -c "import torch; import mmseg; print(f'PyTorch: {torch.__version__}'); print(f'CUDA: {torch.cuda.is_available()}'); print(f'MMSeg: {mmseg.__version__}')"

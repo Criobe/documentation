@@ -356,6 +356,12 @@ FIFTYONE_DATABASE_URI=mongodb://localhost:27017
 FIFTYONE_DATABASE_NAME=fiftyone
 
 # =============================================================================
+# PyTorch Settings (Required for DINOv2)
+# =============================================================================
+# Required to load DINOv2 pretrained weights
+TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
+
+# =============================================================================
 # Data Paths
 # =============================================================================
 DATA_ROOT=./data
